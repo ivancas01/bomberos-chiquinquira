@@ -1,0 +1,104 @@
+/* ─────────────────────────────────────────────────────────────────
+   variables.css — Custom properties globales
+   Editar aquí para ajustar toda la paleta y tipografía del sitio.
+───────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Paleta institucional */
+  --color-primary:        #9B1C1C;
+  --color-primary-dark:   #7a1515;
+  --color-primary-light:  #c42121;
+  --color-carbon:         #1B1F24;
+  --color-bg:             #F3F2F0;
+  --color-bg-white:       #ffffff;
+  --color-border:         #D9D7D3;
+  --color-border-dark:    #b8b5b0;
+  --color-text-primary:   #1B1F24;
+  --color-text-secondary: #575C63;
+  --color-text-muted:     #8a9099;
+  --color-text-on-dark:   #ffffff;
+
+  /* Semánticos */
+  --color-danger:   #9B1C1C;
+  --color-success:  #1a5c35;
+  --color-info:     #1a3a5c;
+
+  /* Tipografía */
+  --font-family:      'Inter', Arial, sans-serif;
+  --font-size-base:   1rem;       /* 16px */
+  --font-size-sm:     0.875rem;   /* 14px */
+  --font-size-xs:     0.75rem;    /* 12px */
+  --font-size-lg:     1.125rem;   /* 18px */
+  --font-size-xl:     1.25rem;    /* 20px */
+  --font-size-2xl:    1.5rem;     /* 24px */
+  --font-size-3xl:    1.875rem;   /* 30px */
+  --font-size-4xl:    2.25rem;    /* 36px */
+  --font-size-5xl:    3rem;       /* 48px */
+
+  --font-weight-normal:    400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+
+  --line-height-tight:  1.2;
+  --line-height-normal: 1.5;
+  --line-height-loose:  1.75;
+
+  /* Espaciado (escala 4-8px) */
+  --space-1:  0.25rem;   /* 4px  */
+  --space-2:  0.5rem;    /* 8px  */
+  --space-3:  0.75rem;   /* 12px */
+  --space-4:  1rem;      /* 16px */
+  --space-5:  1.25rem;   /* 20px */
+  --space-6:  1.5rem;    /* 24px */
+  --space-8:  2rem;      /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+  --space-24: 6rem;      /* 96px */
+
+  /* Bordes y radios */
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.10);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.12);
+
+  /* Transiciones */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+
+  /* Layout */
+  --container-max: 1280px;
+  --container-pad: var(--space-6);
+  --header-height: 72px;
+
+  /* Z-index */
+  --z-topbar:   100;
+  --z-header:   200;
+  --z-modal:    300;
+  --z-floating: 400;
+}
+
+/* ── Modo Alto Contraste (aplicado por JS con data-theme) ── */
+[data-theme="high-contrast"] {
+  --color-bg:              #000000;
+  --color-bg-white:        #000000;
+  --color-text-primary:    #ffffff;
+  --color-text-secondary:  #ffff00;
+  --color-text-muted:      #ffffff;
+  --color-border:          #ffffff;
+  --color-primary:         #ffff00;
+  --color-primary-dark:    #ffff00;
+  --color-carbon:          #ffffff;
+}
+
+/* ── Modo Escala de Grises ── */
+[data-theme="grayscale"] {
+  filter: grayscale(100%);
+}

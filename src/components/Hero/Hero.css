@@ -1,0 +1,216 @@
+/* Hero.css */
+.hero {
+  background-color: var(--color-carbon);
+  color: var(--color-text-on-dark);
+  padding-block: var(--space-24) var(--space-20);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Textura sutil de fondo */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.015) 0px,
+    rgba(255,255,255,0.015) 1px,
+    transparent 1px,
+    transparent 40px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Acento lateral izquierdo */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--color-primary);
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+/* ── Contenido principal ── */
+.hero__content {}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.hero__eyebrow-badge {
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.hero__eyebrow-line {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255,255,255,0.1);
+  max-width: 60px;
+}
+
+.hero__title {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  color: #fff;
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-4);
+}
+
+.hero__title span {
+  color: var(--color-primary-light);
+}
+
+.hero__subtitle {
+  font-size: var(--font-size-lg);
+  color: rgba(255,255,255,0.65);
+  font-style: italic;
+  margin-bottom: var(--space-6);
+  font-weight: var(--font-weight-medium);
+}
+
+.hero__description {
+  font-size: var(--font-size-base);
+  color: rgba(255,255,255,0.75);
+  line-height: var(--line-height-loose);
+  max-width: 540px;
+  margin-bottom: var(--space-10);
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* ── Tarjeta de emergencia ── */
+.hero__emergency-card {
+  background-color: var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__emergency-card::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+
+.hero__emergency-icon {
+  width: 56px;
+  height: 56px;
+  color: rgba(255,255,255,0.9);
+}
+
+.hero__emergency-label {
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.8);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hero__emergency-number {
+  font-size: 5rem;
+  font-weight: var(--font-weight-bold);
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero__emergency-desc {
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.7);
+  line-height: var(--line-height-normal);
+}
+
+.hero__emergency-btn {
+  display: block;
+  width: 100%;
+  background-color: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  margin-top: var(--space-2);
+}
+.hero__emergency-btn:hover, .hero__emergency-btn:focus-visible {
+  background-color: rgba(255,255,255,0.25);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .hero .container {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+  .hero__emergency-card {
+    order: -1;
+    flex-direction: row;
+    text-align: left;
+    padding: var(--space-6);
+    gap: var(--space-6);
+  }
+  .hero__emergency-icon { flex-shrink: 0; }
+  .hero__emergency-btn { width: auto; }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-block: var(--space-16) var(--space-12);
+  }
+  .hero__title { font-size: var(--font-size-4xl); }
+  .hero__emergency-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero__emergency-btn { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .hero__title { font-size: var(--font-size-3xl); }
+  .hero__actions { flex-direction: column; }
+  .hero__actions .btn { justify-content: center; }
+  .hero__emergency-number { font-size: 4rem; }
+}

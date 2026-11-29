@@ -1,0 +1,99 @@
+/* Certificates.css */
+.page-certificates {
+  padding-block: var(--space-4) var(--space-20);
+}
+.cert-section { margin-bottom: var(--space-16); }
+.cert-section__title {
+  font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold);
+  color: var(--color-carbon); margin-bottom: var(--space-6);
+  position: relative; padding-bottom: var(--space-4);
+}
+.cert-section__title::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 48px; height: 3px; background-color: var(--color-primary); border-radius: 2px;
+}
+.cert-section__text {
+  font-size: var(--font-size-base); color: var(--color-text-secondary);
+  line-height: var(--line-height-loose); margin-bottom: var(--space-4); max-width: 760px;
+}
+
+/* Types */
+.cert-types-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6);
+}
+.cert-type-card {
+  background-color: var(--color-bg-white); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-3);
+}
+.cert-type-card__name {
+  font-size: var(--font-size-base); font-weight: var(--font-weight-bold);
+  color: var(--color-carbon); margin: 0;
+}
+.cert-type-card__desc {
+  font-size: var(--font-size-sm); color: var(--color-text-secondary);
+  line-height: var(--line-height-normal); flex: 1;
+}
+.cert-type-card__for {
+  font-size: var(--font-size-xs); color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
+}
+@media (max-width: 1024px) { .cert-types-grid { grid-template-columns: 1fr; } }
+
+/* Note box */
+.cert-note-box {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  font-size: var(--font-size-sm); color: var(--color-text-muted); font-style: italic;
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--color-bg-white); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); margin-bottom: var(--space-6);
+}
+.cert-note-box svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; color: var(--color-text-muted); }
+
+/* Requirements */
+.cert-req-list { display: flex; flex-direction: column; gap: var(--space-3); list-style: none; }
+.cert-req-item {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  font-size: var(--font-size-sm); color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+.cert-req-item__num {
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; min-width: 24px;
+  background-color: var(--color-primary); color: #fff;
+  font-size: var(--font-size-xs); font-weight: var(--font-weight-bold);
+  border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+}
+
+/* Steps */
+.cert-steps { display: flex; flex-direction: column; gap: var(--space-6); list-style: none; margin-top: var(--space-6); }
+.cert-step { display: flex; gap: var(--space-4); align-items: flex-start; }
+.cert-step__num {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; min-width: 36px;
+  background-color: var(--color-primary); color: #fff;
+  font-size: var(--font-size-base); font-weight: var(--font-weight-bold);
+  border-radius: 50%; flex-shrink: 0;
+}
+.cert-step__body { flex: 1; }
+.cert-step__body p {
+  font-size: var(--font-size-base); color: var(--color-text-secondary);
+  line-height: var(--line-height-loose); margin-bottom: var(--space-2);
+}
+.cert-step__link {
+  font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+.cert-step__link:hover { color: var(--color-primary-dark); }
+
+/* Channels */
+.cert-channels {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  margin-top: var(--space-8); padding: var(--space-6);
+  background-color: var(--color-bg-white); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.cert-channel-item { display: flex; align-items: center; gap: var(--space-3); font-size: var(--font-size-sm); }
+.cert-channel-item__label { font-weight: var(--font-weight-semibold); color: var(--color-text-secondary); min-width: 60px; }
+.cert-channel-item a { color: var(--color-primary); font-weight: var(--font-weight-medium); word-break: break-all; }
+.cert-channel-item a:hover { color: var(--color-primary-dark); }

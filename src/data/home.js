@@ -1,0 +1,54 @@
+/**
+ * home.js — Contenido de la página de Inicio (/).
+ * Para V2: reemplazar con fetch a /api/v1/home/
+ */
+export const homeData = {
+  meta: {
+    title:       'Inicio | Bomberos Chiquinquirá',
+    description: 'Sitio web oficial del Cuerpo de Bomberos Voluntarios de Chiquinquirá, Boyacá. Emergencias: 314 462 4952.',
+  },
+
+  hero: {
+    eyebrow:    'Sitio oficial',
+    title:      '24 horas al servicio de la comunidad',
+    subtitle:   null,
+    description:'El Cuerpo de Bomberos Voluntarios de Chiquinquirá trabaja con compromiso, valentía y profesionalismo para proteger la vida, los bienes y el medio ambiente de nuestra comunidad.',
+    buttons: [
+      { label: 'Solicitar certificado',  to: '/certificados',           variant: 'primary',   ariaLabel: 'Ir a la página de certificados' },
+      { label: 'Conocer la entidad',     to: '/entidad',                variant: 'secondary', ariaLabel: 'Conocer más sobre nuestra entidad' },
+    ],
+    emergencyCard: {
+      label:       'Número de emergencias',
+      number:      '314 462 4952',
+      description: 'Disponible las 24 horas, los 7 días de la semana',
+      button: {
+        label:     'Reportar mi emergencia',
+        href:      'tel:+573144624952',
+        ariaLabel: 'Llamar a emergencias: 314 462 4952',
+      },
+    },
+  },
+
+  stats: {
+    sectionTitle:    'Atención de emergencias',
+    sectionSubtitle: 'Cifras de nuestra operación durante el período reportado.',
+    period:          '[MES / AÑO] — [MES / AÑO]',
+    items: [
+      { id: 'accidentes',   value: 0, label: 'Accidentes de tránsito',    icon: 'accident', unit: 'eventos'   },
+      { id: 'incendios',    value: 0, label: 'Incendios atendidos',        icon: 'fire',     unit: 'eventos'   },
+      { id: 'rescates',     value: 0, label: 'Rescates de personas',       icon: 'rescue',   unit: 'personas'  },
+      { id: 'inundaciones', value: 0, label: 'Inundaciones atendidas',     icon: 'flood',    unit: 'eventos'   },
+    ],
+  },
+
+  quickLinks: {
+    sectionTitle: 'Accesos rápidos',
+    items: [
+      { label: 'Nuestra Entidad',        to: '/entidad',                description: 'Quiénes somos, misión, visión y organigrama institucional.',         icon: 'entity'       },
+      { label: 'Atención al Ciudadano',  to: '/atencion-al-ciudadano',  description: 'Canales oficiales para peticiones, quejas, reclamos y sugerencias.',  icon: 'attention'    },
+      { label: 'Certificados',           to: '/certificados',           description: 'Información y requisitos para certificados de seguridad.',             icon: 'certificate'  },
+      { label: 'Transparencia',          to: '/transparencia',          description: 'Información pública de acuerdo con la Ley 1712 de 2014.',              icon: 'transparency' },
+      { label: 'Estaciones',             to: '/estaciones',             description: 'Ubicación y datos de contacto de nuestras estaciones.',                icon: 'station'      },
+    ],
+  },
+};

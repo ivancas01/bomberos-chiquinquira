@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Escudo Cuerpo de Bomberos Chiquinquirá">
+  <!-- Escudo placeholder — reemplazar con el logo oficial en formato SVG o PNG -->
+  <circle cx="40" cy="40" r="38" fill="#9B1C1C" stroke="#7a1515" stroke-width="2"/>
+  <!-- Cruz de bomberos simplificada -->
+  <rect x="34" y="18" width="12" height="44" fill="white" rx="2"/>
+  <rect x="18" y="34" width="44" height="12" fill="white" rx="2"/>
+  <!-- Punto central -->
+  <circle cx="40" cy="40" r="6" fill="#9B1C1C"/>
+</svg>

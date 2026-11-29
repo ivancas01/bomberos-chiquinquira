@@ -1,0 +1,148 @@
+/* Stations.css */
+.stations {
+  padding-block: var(--space-20);
+  background-color: var(--color-bg-white);
+}
+
+.stations__layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: var(--space-10);
+  align-items: start;
+  margin-top: var(--space-4);
+}
+
+/* Mapa */
+.stations__map-wrapper {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-border);
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-6));
+}
+
+.stations__map {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Lista de estaciones */
+.stations__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.station-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.station-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-dark);
+}
+
+.station-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.station-card__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-carbon);
+  margin: 0 0 var(--space-1);
+}
+
+.station-card__badge {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.station-card__badge--main {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.station-card__badge--sub {
+  background-color: rgba(27,31,36,0.08);
+  color: var(--color-carbon);
+}
+
+.station-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.station-card__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.station-card__detail svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.station-card__footer {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+}
+
+.station-card__maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.station-card__maps-link:hover, .station-card__maps-link:focus-visible {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+.station-card__maps-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .stations__layout {
+    grid-template-columns: 1fr;
+  }
+  .stations__map-wrapper {
+    position: static;
+    aspect-ratio: 16 / 9;
+  }
+}

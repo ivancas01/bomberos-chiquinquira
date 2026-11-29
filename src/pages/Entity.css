@@ -1,0 +1,161 @@
+/* Entity.css */
+.page-entity {
+  padding-block: var(--space-4) var(--space-20);
+}
+.entity-section {
+  margin-bottom: var(--space-16);
+}
+.entity-section__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-carbon);
+  margin-bottom: var(--space-6);
+  position: relative;
+  padding-bottom: var(--space-4);
+}
+.entity-section__title::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 48px; height: 3px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+}
+.entity-section__text {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-loose);
+  margin-bottom: var(--space-4);
+  max-width: 760px;
+}
+
+/* Mission / Vision cards */
+.entity-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-16);
+}
+.entity-card {
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-8);
+  position: relative;
+  overflow: hidden;
+}
+.entity-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+.entity-card__icon-row {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.entity-card__icon-row svg { width: 24px; height: 24px; color: var(--color-primary); flex-shrink: 0; }
+.entity-card__heading {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-carbon);
+  margin: 0;
+}
+.entity-card__text {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-loose);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .entity-cards { grid-template-columns: 1fr; }
+}
+
+/* Values */
+.entity-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+.entity-value-item {
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+.entity-value-item__label {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  margin: 0 0 var(--space-2);
+}
+.entity-value-item__desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+@media (max-width: 1024px) { .entity-values-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .entity-values-grid { grid-template-columns: 1fr; } }
+
+/* Organigrama placeholder */
+.entity-org-img {
+  max-width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.entity-placeholder-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: var(--space-6);
+  background-color: var(--color-bg-white);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-4);
+}
+.entity-placeholder-box svg {
+  width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; color: var(--color-text-muted);
+}
+.entity-placeholder-box--small { margin-top: var(--space-6); }
+
+/* Officers */
+.entity-officers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.entity-officer-card {
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.entity-officer-card__rank {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.entity-officer-card__name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-carbon);
+}
+.entity-officer-card__role {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+@media (max-width: 600px) {
+  .entity-officers-grid { grid-template-columns: 1fr; }
+}

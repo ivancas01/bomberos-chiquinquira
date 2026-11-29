@@ -1,0 +1,46 @@
+/* FloatingEmergency.css — Botón flotante de emergencia en móvil */
+.floating-emergency {
+  display: none;
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  z-index: var(--z-floating);
+}
+
+.floating-emergency__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 16px rgba(155,28,28,0.5);
+  text-decoration: none;
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  letter-spacing: 0.03em;
+}
+
+.floating-emergency__btn:hover, .floating-emergency__btn:focus-visible {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 6px 20px rgba(155,28,28,0.65);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-emergency__btn:hover { transform: none; }
+}
+
+.floating-emergency__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Solo visible en móvil */
+@media (max-width: 768px) {
+  .floating-emergency { display: block; }
+}

@@ -1,0 +1,12 @@
+/* Press.css */
+.page-press {
+  padding-block: var(--space-4) var(--space-20);
+}
+.press-note {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  font-size: var(--font-size-sm); color: var(--color-text-muted); font-style: italic;
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--color-bg-white); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); margin-bottom: var(--space-10);
+}
+.press-note svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; color: var(--color-text-muted); }

@@ -1,0 +1,32 @@
+/* PageHeader.css */
+.page-header {
+  margin-bottom: var(--space-12);
+}
+.page-header__title {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-carbon);
+  margin-bottom: var(--space-3);
+  position: relative;
+  padding-bottom: var(--space-4);
+}
+.page-header__title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 56px;
+  height: 3px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+}
+.page-header__subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-loose);
+  max-width: 640px;
+  margin-top: var(--space-4);
+}
+@media (max-width: 768px) {
+  .page-header__title { font-size: var(--font-size-3xl); }
+}

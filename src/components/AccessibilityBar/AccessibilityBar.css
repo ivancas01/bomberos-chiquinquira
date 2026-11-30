@@ -148,7 +148,6 @@
   border-color: transparent;
 }
 
-@media (max-width: 600px) {
-  .a11y-trigger { height: 64px; width: 38px; }
-  .a11y-panel { width: 190px; padding: var(--space-4); }
+@media (max-width: 1024px) {
+  .a11y-float { display: none; }
 }

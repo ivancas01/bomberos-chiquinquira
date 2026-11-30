@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Hero.css';
 
 /**
@@ -26,14 +27,14 @@ export default function Hero({ data }) {
 
           <div className="hero__actions">
             {buttons.map(btn => (
-              <a
-                key={btn.href}
-                href={btn.href}
+              <Link
+                key={btn.to}
+                to={btn.to}
                 className={`btn btn--${btn.variant === 'primary' ? 'primary' : 'secondary'}`}
                 aria-label={btn.ariaLabel}
               >
                 {btn.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

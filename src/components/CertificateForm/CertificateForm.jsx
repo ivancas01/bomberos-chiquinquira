@@ -66,8 +66,10 @@ export default function CertificateForm() {
       );
       setStatus('success');
       setFields(INITIAL);
-    } catch {
+    } catch (err) {
+      console.error('EmailJS error:', err);
       setStatus('error');
+      setErrors({ _server: err?.text || err?.message || JSON.stringify(err) });
     }
   };
 
@@ -186,7 +188,8 @@ export default function CertificateForm() {
 
       {status === 'error' && (
         <p className="cert-form__send-error" role="alert">
-          Ocurrió un error al enviar. Intente nuevamente o contáctenos directamente al correo institucional.
+          Ocurrió un error al enviar.
+          {errors._server && <code style={{fontSize:'0.75rem', display:'block', marginTop:'4px', wordBreak:'break-all'}}>{errors._server}</code>}
         </p>
       )}
 

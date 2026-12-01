@@ -2,7 +2,7 @@ import { certificatesData } from '../data/certificates.js';
 import { usePageSetup } from '../hooks/usePageSetup.js';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb.jsx';
 import PageHeader from '../components/PageHeader/PageHeader.jsx';
-import ComingSoon from '../components/ComingSoon/ComingSoon.jsx';
+import CertificateForm from '../components/CertificateForm/CertificateForm.jsx';
 
 import './Certificates.css';
 
@@ -14,7 +14,7 @@ import './Certificates.css';
 export default function Certificates() {
   usePageSetup(certificatesData.meta.title);
 
-  const { breadcrumb, pageTitle, pageSubtitle, intro, types, requirements, howToRequest, channels, comingSoon } = certificatesData;
+  const { breadcrumb, pageTitle, pageSubtitle, intro, types, requirements, howToRequest, channels } = certificatesData;
 
   return (
     <div className="page-certificates">
@@ -93,8 +93,12 @@ export default function Certificates() {
           </div>
         </section>
 
-        {/* Aviso V2 */}
-        <ComingSoon text={comingSoon.text} />
+        {/* Formulario de solicitud */}
+        <section className="cert-section" aria-labelledby="cert-form-title">
+          <h2 className="cert-section__title" id="cert-form-title">Solicitar certificado en línea</h2>
+          <p className="cert-section__text">Complete el formulario con sus datos y el motivo de la solicitud. Un funcionario se comunicará con usted para coordinar la visita de inspección.</p>
+          <CertificateForm />
+        </section>
       </div>
     </div>
   );

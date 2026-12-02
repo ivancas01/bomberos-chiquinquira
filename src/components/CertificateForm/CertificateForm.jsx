@@ -48,7 +48,8 @@ export default function CertificateForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const errs = validate();
-    if (!captchaToken) errs.captcha = 'Complete la verificación de seguridad';
+    if (import.meta.env.VITE_TURNSTILE_SITE_KEY && !captchaToken)
+      errs.captcha = 'Complete la verificación de seguridad';
     if (Object.keys(errs).length) { setErrors(errs); return; }
 
     setStatus('sending');
@@ -196,15 +197,17 @@ export default function CertificateForm() {
         </p>
       )}
 
-      <div className="cert-form__captcha">
-        <Turnstile
-          siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
-          onSuccess={token => { setCaptchaToken(token); setErrors(prev => ({ ...prev, captcha: undefined })); }}
-          onExpire={() => setCaptchaToken(null)}
-          onError={() => setCaptchaToken(null)}
-        />
-        {errors.captcha && <span className="cert-form__error" role="alert">{errors.captcha}</span>}
-      </div>
+      {import.meta.env.VITE_TURNSTILE_SITE_KEY ? (
+        <div className="cert-form__captcha">
+          <Turnstile
+            siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+            onSuccess={token => { setCaptchaToken(token); setErrors(prev => ({ ...prev, captcha: undefined })); }}
+            onExpire={() => setCaptchaToken(null)}
+            onError={() => setCaptchaToken(null)}
+          />
+          {errors.captcha && <span className="cert-form__error" role="alert">{errors.captcha}</span>}
+        </div>
+      ) : null}
 
       <div className="cert-form__footer">
         <p className="cert-form__required-note"><span aria-hidden="true">*</span> Campos obligatorios</p>

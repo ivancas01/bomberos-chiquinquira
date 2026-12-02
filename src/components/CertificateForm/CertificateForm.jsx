@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
+import { Turnstile } from '@marsidev/react-turnstile';
 import './CertificateForm.css';
 
 const CERT_TYPES = [
@@ -19,10 +20,11 @@ const INITIAL = {
 };
 
 export default function CertificateForm() {
-  const [fields, setFields]   = useState(INITIAL);
-  const [status, setStatus]   = useState('idle'); // idle | sending | success | error
-  const [errors, setErrors]   = useState({});
-  const formRef               = useRef(null);
+  const [fields, setFields]       = useState(INITIAL);
+  const [status, setStatus]       = useState('idle'); // idle | sending | success | error
+  const [errors, setErrors]       = useState({});
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const formRef                   = useRef(null);
 
   const validate = () => {
     const e = {};
@@ -46,6 +48,7 @@ export default function CertificateForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const errs = validate();
+    if (!captchaToken) errs.captcha = 'Complete la verificación de seguridad';
     if (Object.keys(errs).length) { setErrors(errs); return; }
 
     setStatus('sending');
@@ -192,6 +195,16 @@ export default function CertificateForm() {
           {errors._server && <code style={{fontSize:'0.75rem', display:'block', marginTop:'4px', wordBreak:'break-all'}}>{errors._server}</code>}
         </p>
       )}
+
+      <div className="cert-form__captcha">
+        <Turnstile
+          siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+          onSuccess={token => { setCaptchaToken(token); setErrors(prev => ({ ...prev, captcha: undefined })); }}
+          onExpire={() => setCaptchaToken(null)}
+          onError={() => setCaptchaToken(null)}
+        />
+        {errors.captcha && <span className="cert-form__error" role="alert">{errors.captcha}</span>}
+      </div>
 
       <div className="cert-form__footer">
         <p className="cert-form__required-note"><span aria-hidden="true">*</span> Campos obligatorios</p>

@@ -2,7 +2,7 @@ import { attentionData } from '../data/attention.js';
 import { usePageSetup } from '../hooks/usePageSetup.js';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb.jsx';
 import PageHeader from '../components/PageHeader/PageHeader.jsx';
-import ComingSoon from '../components/ComingSoon/ComingSoon.jsx';
+import ContactForm from '../components/ContactForm/ContactForm.jsx';
 
 import './Attention.css';
 
@@ -14,7 +14,7 @@ import './Attention.css';
 export default function Attention() {
   usePageSetup(attentionData.meta.title);
 
-  const { breadcrumb, pageTitle, pageSubtitle, intro, pqrs, channels, responseTime, comingSoon } = attentionData;
+  const { breadcrumb, pageTitle, pageSubtitle, intro, pqrs, channels, responseTime } = attentionData;
 
   return (
     <div className="page-attention">
@@ -91,8 +91,14 @@ export default function Attention() {
           </div>
         </section>
 
-        {/* Aviso V2 */}
-        <ComingSoon text={comingSoon.text} />
+        {/* Formulario de contacto PQRS */}
+        <section className="att-section" aria-labelledby="att-form-title">
+          <h2 className="att-section__title" id="att-form-title">Envíe su solicitud en línea</h2>
+          <p className="att-section__text">
+            Complete el siguiente formulario para radicar su petición, queja, reclamo, sugerencia o denuncia. Recibirá respuesta dentro de los plazos establecidos por la ley.
+          </p>
+          <ContactForm />
+        </section>
       </div>
     </div>
   );

@@ -42,9 +42,9 @@ export const siteData = {
     location:     'Chiquinquirá, Boyacá, Colombia',
     nit:          'NIT: 820.002.237-2',
     contact: {
-      emergency: { label: 'Emergencias', value: '314 462 4952 · 312 464 3336',            href: 'tel:+573144624952' },
-      phone:     { label: 'Teléfono',    value: '314 462 4952 · 312 464 3336',            href: 'tel:+573144624952' },
-      email:     { label: 'Correo',      value: 'bomberoschiquinquira@hotmail.com',       href: 'mailto:bomberoschiquinquira@hotmail.com' },
+      emergency: { label: 'Emergencias', value: '314 462 4952', href: 'tel:+573144624952' },
+      phone:     { label: 'Emergencias', value: '312 464 3336', href: 'tel:+573124643336' },
+      email:     { label: 'Correo',      value: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com' },
     },
     quickLinks: [
       { label: 'Inicio',                 to: '/' },

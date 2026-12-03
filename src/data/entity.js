@@ -24,23 +24,21 @@ export const entityData = {
 
   mission: {
     heading: 'Misión',
-    text: 'El Cuerpo de Bomberos Voluntarios de Chiquinquirá es por convicción un grupo de personas voluntarias y prestadoras de servicio a la comunidad con un alto sentido de pertenencia en su labor diaria, priorizando la atención y satisfacción de la comunidad, cumpliendo las exigencias de la Ley 1575 y la Resolución 0661. La gestión integral del riesgo, los preparativos, la prevención, control y atención contra incendio, los preparativos y atención de rescates en todas sus modalidades y la atención de incidentes con materiales peligrosos, garantizando la eficiencia y la eficacia, limitando sus consecuencias y la recuperación rápida a la normalidad, producto de nuestros excelentes equipos y personal con experiencia, profesionalismo e idoneidad bomberil.',
+    text: 'El Cuerpo de Bomberos Voluntarios de Chiquinquirá es por convicción un grupo de personas, voluntarias y prestadoras de servicio a la comunidad con un alto sentido de pertenencia en su labor diaria, priorizando la atención y satisfacción de la comunidad, cumpliendo las exigencias de la Ley 1575 y la resolución 0661. La gestión integral del riesgo, los preparativos, la prevención, control y atención contra incendio, los preparativos y atención de rescates en todas sus modalidades y la atención de incidentes con materiales peligrosos, garantizando la eficiencia y la eficacia, limitando sus consecuencias y la recuperación rápida a la normalidad, producto de nuestros excelentes equipos y personal con experiencia, profesionalismo e idoneidad bomberil.',
   },
 
   vision: {
     heading: 'Visión',
-    text: 'El Cuerpo de Bomberos Voluntarios de Chiquinquirá será una institución de referencia nacional y reconocida en el Departamento de Boyacá como la entidad bomberil que cumple satisfactoriamente la Ley 1575 y la Resolución 0661, con un alto nivel de compromiso en la gestión integral del riesgo, los preparativos, la prevención, control y atención contra incendio, los preparativos y atención de rescates en todas sus modalidades y la atención de incidentes con materiales peligrosos. Manteniendo siempre en su talento humano los más altos estándares de compromiso e idoneidad, continuamente actualizados y capacitados, logrando la profesionalización bomberil en todos sus niveles.',
+    text: 'Para el año 2030 el Cuerpo de Bomberos Voluntarios de Chiquinquirá será una institución de referencia nacional y reconocida en el Departamento de Boyacá como la entidad bomberil que cumple satisfactoriamente la Ley, con un alto nivel de compromiso en la gestión integral del riesgo, los preparativos, la prevención, control y atención contra incendio, los preparativos y atención de rescates en todas sus modalidades y la atención de incidentes con materiales peligrosos. Manteniendo siempre en su talento humano los Bomberos de Colombia con un alto grado de compromiso e idoneidad, continuamente actualizados y capacitados, logrando la profesionalización bomberil en todos sus niveles.',
   },
 
   values: {
-    heading: 'Valores institucionales',
+    heading: 'Valores corporativos',
     items: [
-      { label: 'Valentía',      description: 'Actuamos con decisión y coraje ante cualquier situación de riesgo.' },
-      { label: 'Compromiso',    description: 'Dedicamos nuestro servicio con responsabilidad y vocación de proteger.' },
-      { label: 'Disciplina',    description: 'Mantenemos los más altos estándares de conducta y preparación operativa.' },
-      { label: 'Solidaridad',   description: 'Servimos a nuestra comunidad sin distinción, con empatía y apoyo mutuo.' },
-      { label: 'Integridad',    description: 'Actuamos con transparencia, honestidad y ética en cada misión.' },
-      { label: 'Profesionalismo','description': 'Aplicamos conocimiento, experiencia y tecnología en cada intervención.' },
+      { label: 'Ética',            description: 'Enmarcada en el contexto cuidadoso de la vida, la dignidad, el respeto y la tolerancia del ser humano. Respetamos a todo ser humano.' },
+      { label: 'Responsabilidad',  description: 'Se debe analizar, dar razón y asumir las consecuencias de las propias acciones u omisiones en lo referente al trabajo diario. Nuestra experiencia es sinónimo de calidad.' },
+      { label: 'Solidaridad',      description: 'Vocación de servicio que promueve la mutua ayuda entre las personas, las instituciones, los sectores económicos, las regiones y las comunidades, bajo el principio de que el más fuerte debe apoyar al más débil.' },
+      { label: 'Integridad',       description: 'Amamos lo que hacemos y hacemos lo que amamos. La mejora continua es eje de nuestro trabajo.' },
     ],
   },
 

@@ -84,18 +84,22 @@ export default function Entity() {
           <p className="entity-section__text">{officers.description}</p>
 
           <div className="entity-officers-grid">
-            {officers.items.map((off, i) => (
-              <div key={i} className="entity-officer-card">
-                <span className="entity-officer-card__rank">{off.rank}</span>
-                <span className="entity-officer-card__name">{off.name}</span>
-                <span className="entity-officer-card__role">{off.role}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="entity-placeholder-box entity-placeholder-box--small" role="note">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-            <span>{officers.note}</span>
+            {officers.items.map((off, i) => {
+              const initials = off.name.split(' ').slice(0, 2).map(w => w[0]).join('');
+              return (
+                <div key={i} className="entity-officer-card">
+                  <div className="entity-officer-card__photo-wrap">
+                    {off.photo
+                      ? <img src={off.photo} alt={`Foto de ${off.name}`} className="entity-officer-card__photo" loading="lazy" />
+                      : <span className="entity-officer-card__avatar" aria-hidden="true">{initials}</span>
+                    }
+                  </div>
+                  <span className="entity-officer-card__rank">{off.rank}</span>
+                  <span className="entity-officer-card__name">{off.name}</span>
+                  <span className="entity-officer-card__role">{off.role}</span>
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>

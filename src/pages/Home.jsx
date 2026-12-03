@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { homeData } from '../data/home.js';
+import { stationsData } from '../data/stations.js';
 import { usePageSetup } from '../hooks/usePageSetup.js';
 
 import './Home.css';
@@ -11,7 +12,8 @@ import './Home.css';
 export default function Home() {
   usePageSetup(homeData.meta.title);
 
-  const { hero, quickLinks } = homeData;
+  const { hero, services, institutionalData, ctaBanner, quickLinks } = homeData;
+  const { mapEmbed, mapTitle } = stationsData;
 
   return (
     <>
@@ -61,6 +63,58 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── SERVICIOS ── */}
+      <section className="home-services" aria-labelledby="services-title">
+        <div className="container">
+          <div className="section__header">
+            <span className="section__label" aria-hidden="true">{services.sectionLabel}</span>
+            <h2 className="section__title" id="services-title">{services.sectionTitle}</h2>
+          </div>
+          <div className="home-services__grid">
+            {services.items.map(item => (
+              <div key={item.title} className="home-service-card">
+                <div className="home-service-card__icon" aria-hidden="true">
+                  <ServiceIcon type={item.icon} />
+                </div>
+                <h3 className="home-service-card__title">{item.title}</h3>
+                <p className="home-service-card__desc">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── DATOS INSTITUCIONALES ── */}
+      <div className="home-institutional" aria-label="Datos institucionales">
+        <div className="container">
+          <div className="home-institutional__grid">
+            {institutionalData.items.map(item => (
+              <div key={item.label} className="home-institutional__item">
+                <span className="home-institutional__value">{item.value}</span>
+                <span className="home-institutional__label">{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ── BANNER CTA ── */}
+      <section className="home-cta-banner" aria-label="Llamada a la acción de emergencia">
+        <div className="container">
+          <div className="home-cta-banner__content">
+            <img src="/logo.png" alt="Logo Bomberos Chiquinquirá" className="home-cta-banner__logo" aria-hidden="true" />
+            <div className="home-cta-banner__body">
+              <p className="home-cta-banner__lema">{ctaBanner.lema}</p>
+              <h2 className="home-cta-banner__heading">{ctaBanner.heading}</h2>
+              <p className="home-cta-banner__desc">{ctaBanner.description}</p>
+            </div>
+            <a href={ctaBanner.button.href} className="btn btn--light home-cta-banner__btn" aria-label={ctaBanner.button.ariaLabel}>
+              {ctaBanner.button.label}
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── ACCESOS RÁPIDOS ── */}
       <section className="quick-links" aria-labelledby="quick-links-title">
         <div className="container">
@@ -86,8 +140,43 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── MAPA DE COBERTURA ── */}
+      <section className="home-map" aria-labelledby="map-title">
+        <div className="container">
+          <div className="section__header">
+            <span className="section__label" aria-hidden="true">Dónde estamos</span>
+            <h2 className="section__title" id="map-title">Nuestra ubicación</h2>
+          </div>
+          <div className="home-map__wrapper">
+            <iframe
+              src={mapEmbed}
+              title={mapTitle}
+              className="home-map__iframe"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              aria-label={mapTitle}
+            />
+          </div>
+          <p className="home-map__caption">
+            Carrera 12 # 13 - 70, Barrio Santo Domingo, Chiquinquirá, Boyacá · <Link to="/estaciones">Ver más información</Link>
+          </p>
+        </div>
+      </section>
+
     </>
   );
+}
+
+/* Iconos para servicios */
+function ServiceIcon({ type }) {
+  const icons = {
+    fire:   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>,
+    rescue: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>,
+    hazmat: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 3.5L19.5 19h-15L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>,
+    flood:  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 16.99c-1.35 0-2.2.42-2.95.8-.65.33-1.18.6-2.05.6-.9 0-1.4-.25-2.05-.6-.75-.38-1.57-.8-2.95-.8s-2.2.42-2.95.8c-.65.33-1.17.6-2.05.6v1.95c1.35 0 2.2-.43 2.95-.8.65-.33 1.17-.6 2.05-.6s1.4.25 2.05.6c.75.38 1.57.8 2.95.8s2.2-.42 2.95-.8c.65-.33 1.18-.6 2.05-.6.9 0 1.4.25 2.05.6.75.38 1.57.8 2.95.8v-1.95c-.9 0-1.4-.25-2.05-.6-.75-.38-1.58-.8-2.95-.8zm0-4.45c-1.35 0-2.2.43-2.95.8-.65.32-1.18.6-2.05.6-.9 0-1.4-.27-2.05-.6-.75-.38-1.57-.8-2.95-.8s-2.2.43-2.95.8c-.65.32-1.17.6-2.05.6v1.95c1.35 0 2.2-.43 2.95-.8.65-.33 1.17-.6 2.05-.6s1.4.25 2.05.6c.75.38 1.57.8 2.95.8s2.2-.43 2.95-.8c.65-.33 1.18-.6 2.05-.6.9 0 1.4.25 2.05.6.75.38 1.57.8 2.95.8v-1.95c-.9 0-1.4-.27-2.05-.6-.75-.38-1.58-.8-2.95-.8zM12 1C8.96 1 6.21 2.23 4.22 4.22L12 13l7.78-8.78C17.79 2.23 15.04 1 12 1z"/></svg>,
+  };
+  return icons[type] || icons.fire;
 }
 
 /* Iconos para los accesos rápidos */

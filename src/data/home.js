@@ -41,6 +41,53 @@ export const homeData = {
     ],
   },
 
+  services: {
+    sectionLabel: 'Lo que hacemos',
+    sectionTitle: 'Nuestros servicios',
+    items: [
+      {
+        icon: 'fire',
+        title: 'Control de incendios',
+        description: 'Atención, control y extinción de incendios forestales, estructurales y vehiculares en el municipio y la región.',
+      },
+      {
+        icon: 'rescue',
+        title: 'Rescate y salvamento',
+        description: 'Rescate de personas atrapadas en accidentes de tránsito, derrumbes, inundaciones y otras situaciones de riesgo.',
+      },
+      {
+        icon: 'hazmat',
+        title: 'Materiales peligrosos',
+        description: 'Atención de incidentes con sustancias químicas, derrames y materiales que representen riesgo para la comunidad.',
+      },
+      {
+        icon: 'flood',
+        title: 'Gestión del riesgo',
+        description: 'Preparativos, prevención y atención de emergencias por inundaciones, deslizamientos y eventos naturales.',
+      },
+    ],
+  },
+
+  institutionalData: {
+    items: [
+      { value: '24/7',       label: 'Atención permanente'      },
+      { value: '1',          label: 'Estación de servicio'     },
+      { value: 'Ley 1575',   label: 'Marco normativo vigente'  },
+      { value: 'Boyacá',     label: 'Departamento de Colombia' },
+    ],
+  },
+
+  ctaBanner: {
+    lema:        'Valor, Honor y Disciplina',
+    heading:     '¿Tiene una emergencia?',
+    description: 'Nuestro personal está disponible las 24 horas del día, los 7 días de la semana para atender cualquier situación de riesgo.',
+    button: {
+      label:     'Llamar ahora: 314 462 4952',
+      href:      'tel:+573144624952',
+      ariaLabel: 'Llamar a la línea de emergencias',
+    },
+  },
+
   quickLinks: {
     sectionTitle: 'Accesos rápidos',
     items: [

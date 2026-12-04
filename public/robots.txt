@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bomberos-chiquinquira.pages.dev/sitemap.xml

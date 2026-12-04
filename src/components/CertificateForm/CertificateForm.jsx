@@ -1,41 +1,54 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { Turnstile } from '@marsidev/react-turnstile';
 import './CertificateForm.css';
 
 const CERT_TYPES = [
-  'Concepto técnico de bomberos',
-  'Certificado de permiso de funcionamiento',
-  'Concepto técnico para eventos',
+  'Certificado de seguridad humana bomberil',
+  'Certificado de seguridad humana bomberil (eventos masivos)',
 ];
 
 const INITIAL = {
-  nombre:       '',
-  cedula:       '',
-  telefono:     '',
-  correo:       '',
-  tipo:         '',
-  direccion:    '',
-  observaciones:'',
+  tipo:               '',
+  establecimiento:    '',
+  actividad:          '',
+  representante:      '',
+  cedula:             '',
+  nit:                '',
+  direccion:          '',
+  ciudad:             '',
+  telefonoPrincipal:  '',
+  telefonoReferencia: '',
+  correo:             '',
+  descripcion:        '',
 };
 
 export default function CertificateForm() {
-  const [fields, setFields]       = useState(INITIAL);
-  const [status, setStatus]       = useState('idle'); // idle | sending | success | error
-  const [errors, setErrors]       = useState({});
+  const [fields, setFields]             = useState(INITIAL);
+  const [status, setStatus]             = useState('idle');
+  const [errors, setErrors]             = useState({});
   const [captchaToken, setCaptchaToken] = useState(null);
-  const formRef                   = useRef(null);
+
+  const descPlaceholder = fields.tipo
+    ? `Por medio de la presente me dirijo a usted con el fin de solicitarle me sea expedido el ${fields.tipo}.`
+    : 'Por medio de la presente me dirijo a usted con el fin de solicitarle me sea expedido el [tipo de certificado].';
 
   const validate = () => {
     const e = {};
-    if (!fields.nombre.trim())    e.nombre    = 'Requerido';
-    if (!fields.cedula.trim())    e.cedula    = 'Requerido';
-    if (!fields.telefono.trim())  e.telefono  = 'Requerido';
-    if (!fields.correo.trim())    e.correo    = 'Requerido';
+    if (!fields.tipo)                        e.tipo               = 'Seleccione un tipo';
+    if (!fields.establecimiento.trim())      e.establecimiento    = 'Requerido';
+    if (!fields.actividad.trim())            e.actividad          = 'Requerido';
+    if (!fields.representante.trim())        e.representante      = 'Requerido';
+    if (!fields.cedula.trim())               e.cedula             = 'Requerido';
+    if (!fields.nit.trim())                  e.nit                = 'Requerido';
+    if (!fields.direccion.trim())            e.direccion          = 'Requerido';
+    if (!fields.ciudad.trim())               e.ciudad             = 'Requerido';
+    if (!fields.telefonoPrincipal.trim())    e.telefonoPrincipal  = 'Requerido';
+    if (!fields.telefonoReferencia.trim())   e.telefonoReferencia = 'Requerido';
+    if (!fields.correo.trim())               e.correo             = 'Requerido';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.correo))
-                                  e.correo    = 'Correo inválido';
-    if (!fields.tipo)             e.tipo      = 'Seleccione un tipo';
-    if (!fields.direccion.trim()) e.direccion = 'Requerido';
+                                             e.correo             = 'Correo inválido';
+    if (!fields.descripcion.trim())          e.descripcion        = 'Requerido';
     return e;
   };
 
@@ -58,13 +71,18 @@ export default function CertificateForm() {
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
-          nombre:        fields.nombre,
-          cedula:        fields.cedula,
-          telefono:      fields.telefono,
-          correo:        fields.correo,
-          tipo:          fields.tipo,
-          direccion:     fields.direccion,
-          observaciones: fields.observaciones || '—',
+          tipo:               fields.tipo,
+          establecimiento:    fields.establecimiento,
+          actividad:          fields.actividad,
+          representante:      fields.representante,
+          cedula:             fields.cedula,
+          nit:                fields.nit,
+          direccion:          fields.direccion,
+          ciudad:             fields.ciudad,
+          telefonoPrincipal:  fields.telefonoPrincipal,
+          telefonoReferencia: fields.telefonoReferencia,
+          correo:             fields.correo,
+          descripcion:        fields.descripcion,
         },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       );
@@ -92,64 +110,12 @@ export default function CertificateForm() {
 
   return (
     <form
-      ref={formRef}
       className="cert-form"
       onSubmit={handleSubmit}
       noValidate
       aria-label="Formulario de solicitud de certificado"
     >
       <div className="cert-form__grid">
-        {/* Nombre */}
-        <div className="cert-form__field">
-          <label htmlFor="cf-nombre" className="cert-form__label">Nombre completo <span aria-hidden="true">*</span></label>
-          <input
-            id="cf-nombre" name="nombre" type="text"
-            className={`cert-form__input${errors.nombre ? ' cert-form__input--error' : ''}`}
-            value={fields.nombre} onChange={handleChange}
-            placeholder="Nombre y apellidos"
-            autoComplete="name"
-          />
-          {errors.nombre && <span className="cert-form__error" role="alert">{errors.nombre}</span>}
-        </div>
-
-        {/* Cédula */}
-        <div className="cert-form__field">
-          <label htmlFor="cf-cedula" className="cert-form__label">Número de cédula <span aria-hidden="true">*</span></label>
-          <input
-            id="cf-cedula" name="cedula" type="text"
-            className={`cert-form__input${errors.cedula ? ' cert-form__input--error' : ''}`}
-            value={fields.cedula} onChange={handleChange}
-            placeholder="Ej: 1234567890"
-            inputMode="numeric"
-          />
-          {errors.cedula && <span className="cert-form__error" role="alert">{errors.cedula}</span>}
-        </div>
-
-        {/* Teléfono */}
-        <div className="cert-form__field">
-          <label htmlFor="cf-telefono" className="cert-form__label">Teléfono de contacto <span aria-hidden="true">*</span></label>
-          <input
-            id="cf-telefono" name="telefono" type="tel"
-            className={`cert-form__input${errors.telefono ? ' cert-form__input--error' : ''}`}
-            value={fields.telefono} onChange={handleChange}
-            placeholder="Ej: 314 462 4952"
-            autoComplete="tel"
-          />
-          {errors.telefono && <span className="cert-form__error" role="alert">{errors.telefono}</span>}
-        </div>
-
-        {/* Correo */}
-        <div className="cert-form__field">
-          <label htmlFor="cf-correo" className="cert-form__label">Correo electrónico <span aria-hidden="true">*</span></label>
-          <input
-            id="cf-correo" name="correo" type="email"
-            className={`cert-form__input${errors.correo ? ' cert-form__input--error' : ''}`}
-            value={fields.correo} onChange={handleChange}
-            placeholder="ejemplo@correo.com"
-            autoComplete="email"
-          />
-          {errors.correo && <span className="cert-form__error" role="alert">{errors.correo}</span>}
-        </div>
 
         {/* Tipo de certificado */}
         <div className="cert-form__field cert-form__field--full">
@@ -165,35 +131,150 @@ export default function CertificateForm() {
           {errors.tipo && <span className="cert-form__error" role="alert">{errors.tipo}</span>}
         </div>
 
-        {/* Dirección */}
+        {/* Nombre del establecimiento */}
         <div className="cert-form__field cert-form__field--full">
-          <label htmlFor="cf-direccion" className="cert-form__label">Dirección del establecimiento / predio <span aria-hidden="true">*</span></label>
+          <label htmlFor="cf-establecimiento" className="cert-form__label">Nombre del establecimiento <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-establecimiento" name="establecimiento" type="text"
+            className={`cert-form__input${errors.establecimiento ? ' cert-form__input--error' : ''}`}
+            value={fields.establecimiento} onChange={handleChange}
+            placeholder="Nombre comercial o razón social"
+          />
+          {errors.establecimiento && <span className="cert-form__error" role="alert">{errors.establecimiento}</span>}
+        </div>
+
+        {/* Actividad económica */}
+        <div className="cert-form__field cert-form__field--full">
+          <label htmlFor="cf-actividad" className="cert-form__label">Actividad económica <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-actividad" name="actividad" type="text"
+            className={`cert-form__input${errors.actividad ? ' cert-form__input--error' : ''}`}
+            value={fields.actividad} onChange={handleChange}
+            placeholder="Ej: Restaurante, comercio minorista, evento cultural..."
+          />
+          {errors.actividad && <span className="cert-form__error" role="alert">{errors.actividad}</span>}
+        </div>
+
+        {/* Representante legal */}
+        <div className="cert-form__field">
+          <label htmlFor="cf-representante" className="cert-form__label">Representante legal o administrador <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-representante" name="representante" type="text"
+            className={`cert-form__input${errors.representante ? ' cert-form__input--error' : ''}`}
+            value={fields.representante} onChange={handleChange}
+            placeholder="Nombre y apellidos"
+            autoComplete="name"
+          />
+          {errors.representante && <span className="cert-form__error" role="alert">{errors.representante}</span>}
+        </div>
+
+        {/* Cédula */}
+        <div className="cert-form__field">
+          <label htmlFor="cf-cedula" className="cert-form__label">Cédula de ciudadanía <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-cedula" name="cedula" type="text"
+            className={`cert-form__input${errors.cedula ? ' cert-form__input--error' : ''}`}
+            value={fields.cedula} onChange={handleChange}
+            placeholder="Ej: 1234567890"
+            inputMode="numeric"
+          />
+          {errors.cedula && <span className="cert-form__error" role="alert">{errors.cedula}</span>}
+        </div>
+
+        {/* NIT */}
+        <div className="cert-form__field">
+          <label htmlFor="cf-nit" className="cert-form__label">NIT del establecimiento <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-nit" name="nit" type="text"
+            className={`cert-form__input${errors.nit ? ' cert-form__input--error' : ''}`}
+            value={fields.nit} onChange={handleChange}
+            placeholder="Ej: 900.123.456-7"
+            inputMode="numeric"
+          />
+          {errors.nit && <span className="cert-form__error" role="alert">{errors.nit}</span>}
+        </div>
+
+        {/* Correo */}
+        <div className="cert-form__field">
+          <label htmlFor="cf-correo" className="cert-form__label">Correo electrónico <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-correo" name="correo" type="email"
+            className={`cert-form__input${errors.correo ? ' cert-form__input--error' : ''}`}
+            value={fields.correo} onChange={handleChange}
+            placeholder="ejemplo@correo.com"
+            autoComplete="email"
+          />
+          {errors.correo && <span className="cert-form__error" role="alert">{errors.correo}</span>}
+        </div>
+
+        {/* Dirección */}
+        <div className="cert-form__field">
+          <label htmlFor="cf-direccion" className="cert-form__label">Dirección del establecimiento <span aria-hidden="true">*</span></label>
           <input
             id="cf-direccion" name="direccion" type="text"
             className={`cert-form__input${errors.direccion ? ' cert-form__input--error' : ''}`}
             value={fields.direccion} onChange={handleChange}
-            placeholder="Ej: Calle 10 # 8 - 25, Local 3, Chiquinquirá"
+            placeholder="Ej: Calle 10 # 8-25, Local 3"
           />
           {errors.direccion && <span className="cert-form__error" role="alert">{errors.direccion}</span>}
         </div>
 
-        {/* Observaciones */}
-        <div className="cert-form__field cert-form__field--full">
-          <label htmlFor="cf-obs" className="cert-form__label">Motivo / observaciones adicionales</label>
-          <textarea
-            id="cf-obs" name="observaciones"
-            className="cert-form__input cert-form__textarea"
-            value={fields.observaciones} onChange={handleChange}
-            placeholder="Describa brevemente el motivo de la solicitud u observaciones relevantes..."
-            rows={4}
+        {/* Ciudad */}
+        <div className="cert-form__field">
+          <label htmlFor="cf-ciudad" className="cert-form__label">Ciudad <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-ciudad" name="ciudad" type="text"
+            className={`cert-form__input${errors.ciudad ? ' cert-form__input--error' : ''}`}
+            value={fields.ciudad} onChange={handleChange}
+            placeholder="Ej: Chiquinquirá"
           />
+          {errors.ciudad && <span className="cert-form__error" role="alert">{errors.ciudad}</span>}
         </div>
+
+        {/* Teléfono principal */}
+        <div className="cert-form__field">
+          <label htmlFor="cf-tel-principal" className="cert-form__label">Teléfono principal <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-tel-principal" name="telefonoPrincipal" type="tel"
+            className={`cert-form__input${errors.telefonoPrincipal ? ' cert-form__input--error' : ''}`}
+            value={fields.telefonoPrincipal} onChange={handleChange}
+            placeholder="Ej: 314 462 4952"
+            autoComplete="tel"
+          />
+          {errors.telefonoPrincipal && <span className="cert-form__error" role="alert">{errors.telefonoPrincipal}</span>}
+        </div>
+
+        {/* Teléfono de referencia */}
+        <div className="cert-form__field">
+          <label htmlFor="cf-tel-referencia" className="cert-form__label">Teléfono de referencia <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-tel-referencia" name="telefonoReferencia" type="tel"
+            className={`cert-form__input${errors.telefonoReferencia ? ' cert-form__input--error' : ''}`}
+            value={fields.telefonoReferencia} onChange={handleChange}
+            placeholder="Ej: 312 464 3336"
+          />
+          {errors.telefonoReferencia && <span className="cert-form__error" role="alert">{errors.telefonoReferencia}</span>}
+        </div>
+
+        {/* Descripción */}
+        <div className="cert-form__field cert-form__field--full">
+          <label htmlFor="cf-descripcion" className="cert-form__label">Descripción de la solicitud <span aria-hidden="true">*</span></label>
+          <textarea
+            id="cf-descripcion" name="descripcion"
+            className={`cert-form__input cert-form__textarea${errors.descripcion ? ' cert-form__input--error' : ''}`}
+            value={fields.descripcion} onChange={handleChange}
+            placeholder={descPlaceholder}
+            rows={5}
+          />
+          {errors.descripcion && <span className="cert-form__error" role="alert">{errors.descripcion}</span>}
+        </div>
+
       </div>
 
       {status === 'error' && (
         <p className="cert-form__send-error" role="alert">
           Ocurrió un error al enviar.
-          {errors._server && <code style={{fontSize:'0.75rem', display:'block', marginTop:'4px', wordBreak:'break-all'}}>{errors._server}</code>}
+          {errors._server && <code style={{ fontSize: '0.75rem', display: 'block', marginTop: '4px', wordBreak: 'break-all' }}>{errors._server}</code>}
         </p>
       )}
 

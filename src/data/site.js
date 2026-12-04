@@ -54,11 +54,7 @@ export const siteData = {
       { label: 'Transparencia',          to: '/transparencia' },
       { label: 'Estaciones',             to: '/estaciones' },
     ],
-    legalLinks: [
-      { label: 'Política de privacidad', href: '#' },
-      { label: 'Términos de uso',        href: '#' },
-      { label: 'Mapa del sitio',         href: '#' },
-    ],
+    legalLinks: [],
     copyright:   `© ${new Date().getFullYear()} Cuerpo de Bomberos Voluntarios de Chiquinquirá. Todos los derechos reservados.`,
     developedBy: 'Versión 1.0 — Sitio institucional.',
   },

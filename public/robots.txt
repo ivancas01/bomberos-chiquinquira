@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bomberos-chiquinquira.pages.dev/sitemap.xml
+Sitemap: https://bomberoschiquinquira.com/sitemap.xml

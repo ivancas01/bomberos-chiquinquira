@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bomberos-chiquinquira.pages.dev/</loc>
+    <loc>https://bomberoschiquinquira.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bomberos-chiquinquira.pages.dev/entidad</loc>
+    <loc>https://bomberoschiquinquira.com/entidad</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bomberos-chiquinquira.pages.dev/atencion-al-ciudadano</loc>
+    <loc>https://bomberoschiquinquira.com/atencion-al-ciudadano</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bomberos-chiquinquira.pages.dev/certificados</loc>
+    <loc>https://bomberoschiquinquira.com/certificados</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://bomberos-chiquinquira.pages.dev/transparencia</loc>
+    <loc>https://bomberoschiquinquira.com/transparencia</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bomberos-chiquinquira.pages.dev/estaciones</loc>
+    <loc>https://bomberoschiquinquira.com/estaciones</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bomberos-chiquinquira.pages.dev/prensa</loc>
+    <loc>https://bomberoschiquinquira.com/prensa</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

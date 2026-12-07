@@ -101,6 +101,22 @@
   line-height: 1.1;
   letter-spacing: 0.01em;
 }
+.hero__emergency-secondary {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: rgba(255,255,255,0.9);
+  margin-top: 2px;
+}
+.hero__emergency-secondary a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+}
+.hero__emergency-secondary a:hover { text-decoration: underline; }
+.hero__emergency-secondary-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  opacity: 0.75;
+}
 .hero__emergency-desc {
   font-size: var(--font-size-sm);
   color: rgba(255,255,255,0.7);

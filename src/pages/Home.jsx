@@ -51,6 +51,14 @@ export default function Home() {
             </svg>
             <p className="hero__emergency-label">{hero.emergencyCard.label}</p>
             <p className="hero__emergency-number" aria-label={`Número ${hero.emergencyCard.number}`}>{hero.emergencyCard.number}</p>
+            {hero.emergencyCard.numberSecondary && (
+              <p className="hero__emergency-secondary">
+                <a href={hero.emergencyCard.numberSecondary.href} aria-label={`${hero.emergencyCard.numberSecondary.label}: ${hero.emergencyCard.numberSecondary.value}`}>
+                  {hero.emergencyCard.numberSecondary.value}
+                </a>
+                {' '}<span className="hero__emergency-secondary-label">({hero.emergencyCard.numberSecondary.label})</span>
+              </p>
+            )}
             <p className="hero__emergency-desc">{hero.emergencyCard.description}</p>
             <a
               href={hero.emergencyCard.button.href}

@@ -69,17 +69,22 @@ export const certificatesData = {
       },
       {
         num:  2,
+        text: 'Preséntese de forma presencial en nuestra sede: Carrera 12 # 13-70, Barrio Santo Domingo, Chiquinquirá. Horario de atención: lunes a viernes de 8:00 a.m. a 5:00 p.m.',
+        href: null,
+      },
+      {
+        num:  3,
         text: 'Envíe su solicitud escrita al correo institucional con los requisitos indicados.',
         href: 'mailto:bomberoschiquinquira@hotmail.com?subject=Solicitud de certificado',
         hrefLabel: 'Enviar solicitud por correo',
       },
       {
-        num:  3,
+        num:  4,
         text: 'Un funcionario confirmará la fecha de visita de inspección y los requisitos adicionales.',
         href: null,
       },
       {
-        num:  4,
+        num:  5,
         text: 'Surtida la inspección y cumplidos los requisitos, el certificado será expedido en el plazo establecido.',
         href: null,
       },
@@ -87,8 +92,9 @@ export const certificatesData = {
   },
 
   channels: [
-    { type: 'phone', label: 'Teléfono', value: '314 462 4952 · 312 464 3336', href: 'tel:+573144624952' },
-    { type: 'email', label: 'Correo',   value: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com?subject=Solicitud de certificado' },
+    { type: 'phone',   label: 'Teléfono',   value: '314 462 4952 · 312 464 3336', href: 'tel:+573144624952' },
+    { type: 'email',   label: 'Correo',     value: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com?subject=Solicitud de certificado' },
+    { type: 'address', label: 'Presencial', value: 'Carrera 12 # 13-70, Barrio Santo Domingo, Chiquinquirá', href: null },
   ],
 
   comingSoon: {

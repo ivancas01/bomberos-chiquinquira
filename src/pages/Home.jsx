@@ -12,7 +12,7 @@ import './Home.css';
 export default function Home() {
   usePageSetup(homeData.meta.title);
 
-  const { hero, services, institutionalData, ctaBanner, quickLinks } = homeData;
+  const { hero, services, institutionalData, ctaBanner, eventBanner, quickLinks } = homeData;
   const { mapEmbed, mapTitle } = stationsData;
 
   return (
@@ -111,6 +111,25 @@ export default function Home() {
             <a href={ctaBanner.button.href} className="btn btn--light home-cta-banner__btn" aria-label={ctaBanner.button.ariaLabel}>
               {ctaBanner.button.label}
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── BANNER EVENTOS MASIVOS ── */}
+      <section className="home-event-banner" aria-label="Certificación de eventos masivos">
+        <div className="container">
+          <div className="home-event-banner__content">
+            <div className="home-event-banner__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+            </div>
+            <div className="home-event-banner__body">
+              <p className="home-event-banner__eyebrow">{eventBanner.eyebrow}</p>
+              <h2 className="home-event-banner__heading">{eventBanner.heading}</h2>
+              <p className="home-event-banner__desc">{eventBanner.description}</p>
+            </div>
+            <Link to={eventBanner.button.to} className="btn btn--primary home-event-banner__btn" aria-label={eventBanner.button.ariaLabel}>
+              {eventBanner.button.label}
+            </Link>
           </div>
         </div>
       </section>

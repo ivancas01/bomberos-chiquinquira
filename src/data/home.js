@@ -88,6 +88,17 @@ export const homeData = {
     },
   },
 
+  eventBanner: {
+    eyebrow:     '¿Organiza un evento masivo?',
+    heading:     'Certifique la seguridad de su evento',
+    description: 'El Cuerpo de Bomberos expide el Concepto Técnico de Seguridad Humana Bomberil, requisito obligatorio para obtener el permiso definitivo de su evento ante la Alcaldía.',
+    button: {
+      label:     'Ver proceso y solicitar',
+      to:        '/certificados',
+      ariaLabel: 'Ir a certificados para eventos masivos',
+    },
+  },
+
   quickLinks: {
     sectionTitle: 'Accesos rápidos',
     items: [

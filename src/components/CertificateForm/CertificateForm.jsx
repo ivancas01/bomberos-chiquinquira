@@ -107,6 +107,16 @@ export default function CertificateForm() {
         <div>
           <p className="cert-form-result__title">Solicitud enviada</p>
           <p className="cert-form-result__desc">Hemos recibido su solicitud. Un funcionario se comunicará con usted para confirmar la visita de inspección.</p>
+          <p className="cert-form-result__desc" style={{ marginTop: '10px' }}>
+            <strong>Paso siguiente:</strong> Para continuar el proceso, envíe los siguientes documentos al correo{' '}
+            <a href="mailto:bomberoschiquinquira@hotmail.com?subject=Documentos solicitud de certificado" style={{ color: 'inherit', fontWeight: 600 }}>
+              bomberoschiquinquira@hotmail.com
+            </a>:
+          </p>
+          <ul style={{ margin: '8px 0 0 16px', padding: 0, fontSize: '0.9rem', lineHeight: '1.7' }}>
+            <li><strong>RUT</strong> (Registro Único Tributario)</li>
+            <li><strong>Concepto de Uso de Suelo</strong></li>
+          </ul>
         </div>
         <button className="btn btn--outline btn--sm" onClick={() => setStatus('idle')}>Enviar otra solicitud</button>
       </div>

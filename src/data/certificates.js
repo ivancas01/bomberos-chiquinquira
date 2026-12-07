@@ -63,7 +63,7 @@ export const certificatesData = {
     steps: [
       {
         num:  1,
-        text: 'Comuníquese a los números 314 462 4952 o 312 464 3336 para agendar una visita de inspección previa.',
+        text: 'Comuníquese a los números 608 726 6419 o 314 462 4952 para agendar una visita de inspección previa.',
         href: 'tel:+573144624952',
         hrefLabel: 'Llamar para agendar',
       },
@@ -87,7 +87,7 @@ export const certificatesData = {
   },
 
   channels: [
-    { type: 'phone', label: 'Teléfono', value: '314 462 4952 · 312 464 3336',      href: 'tel:+573144624952' },
+    { type: 'phone', label: 'Teléfono', value: '608 726 6419 · 314 462 4952', href: 'tel:+576087266419' },
     { type: 'email', label: 'Correo',   value: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com?subject=Solicitud de certificado' },
   ],
 

@@ -256,7 +256,7 @@ export default function CertificateForm() {
             id="cf-tel-referencia" name="telefonoReferencia" type="tel"
             className={`cert-form__input${errors.telefonoReferencia ? ' cert-form__input--error' : ''}`}
             value={fields.telefonoReferencia} onChange={handleChange}
-            placeholder="Ej: 312 464 3336"
+            placeholder="Ej: 608 726 6419"
           />
           {errors.telefonoReferencia && <span className="cert-form__error" role="alert">{errors.telefonoReferencia}</span>}
         </div>

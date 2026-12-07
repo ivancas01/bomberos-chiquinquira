@@ -11,7 +11,7 @@ export const siteData = {
 
   topBar: {
     emergency: { label: 'Emergencias', number: '314 462 4952', href: 'tel:+573144624952' },
-    phone:     { label: 'Teléfono',    number: null,           href: null },
+    phone:     { label: 'Comandante',  number: '312 464 3336', href: 'tel:+573124643336' },
     email:     { label: 'Correo',      address: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com' },
   },
 
@@ -44,6 +44,7 @@ export const siteData = {
     contact: {
       emergency: { label: 'Emergencias', value: '608 726 6419', href: 'tel:+576087266419' },
       phone:     { label: 'Emergencias', value: '314 462 4952', href: 'tel:+573144624952' },
+      commander: { label: 'Comandante',  value: '312 464 3336', href: 'tel:+573124643336' },
       email:     { label: 'Correo',      value: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com' },
     },
     quickLinks: [

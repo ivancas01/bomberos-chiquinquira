@@ -53,6 +53,7 @@ export const attentionData = {
         lines: [
           '608 726 6419',
           '314 462 4952',
+          '312 464 3336 (Comandante)',
         ],
         hint:    'Para emergencias llame al 314 462 4952. Disponible las 24 horas.',
         href:    'tel:+573144624952',

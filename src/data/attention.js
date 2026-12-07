@@ -51,7 +51,6 @@ export const attentionData = {
         icon:    'phone',
         heading: 'Teléfono',
         lines: [
-          '608 726 6419',
           '314 462 4952',
           '312 464 3336 (Comandante)',
         ],

@@ -11,7 +11,7 @@ export const siteData = {
 
   topBar: {
     emergency: { label: 'Emergencias', number: '314 462 4952', href: 'tel:+573144624952' },
-    phone:     { label: 'Comandante',  number: '312 464 3336', href: 'tel:+573124643336' },
+    phone:     { label: 'Comandante',  number: '312 464 3336', href: 'tel:+573124643336'  },
     email:     { label: 'Correo',      address: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com' },
   },
 
@@ -42,10 +42,10 @@ export const siteData = {
     location:     'Chiquinquirá, Boyacá, Colombia',
     nit:          'NIT: 820.002.237-2',
     contact: {
-      emergency: { label: 'Emergencias', value: '608 726 6419', href: 'tel:+576087266419' },
-      phone:     { label: 'Emergencias', value: '314 462 4952', href: 'tel:+573144624952' },
-      commander: { label: 'Comandante',  value: '312 464 3336', href: 'tel:+573124643336' },
-      email:     { label: 'Correo',      value: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com' },
+      emergency:  { label: 'Emergencias', value: '314 462 4952', href: 'tel:+573144624952' },
+      commander:  { label: 'Comandante',  value: '312 464 3336', href: 'tel:+573124643336' },
+      email:      { label: 'Correo',      value: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com' },
+      address:    { label: 'Dirección',   value: 'Carrera 12 # 13-70, Barrio Santo Domingo, Chiquinquirá' },
     },
     quickLinks: [
       { label: 'Inicio',                 to: '/' },

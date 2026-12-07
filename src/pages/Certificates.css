@@ -210,7 +210,6 @@
 .cert-modal__fase {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  overflow: hidden;
 }
 .cert-modal__fase-header {
   display: flex;
@@ -219,6 +218,7 @@
   padding: var(--space-4) var(--space-5);
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 .cert-modal__fase-num {
   display: flex; align-items: center; justify-content: center;

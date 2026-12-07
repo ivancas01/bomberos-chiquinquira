@@ -272,8 +272,17 @@
 .cert-modal__footer-note svg { width: 18px; height: 18px; color: var(--color-primary); flex-shrink: 0; }
 .cert-modal__footer-note strong { color: var(--color-carbon); }
 @media (max-width: 600px) {
-  .cert-modal__header { padding: var(--space-5); }
-  .cert-modal__body { padding: var(--space-5); }
+  .cert-modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .cert-modal {
+    max-height: 92vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    width: 100%;
+  }
+  .cert-modal__header { padding: var(--space-4) var(--space-5); }
+  .cert-modal__body { padding: var(--space-4) var(--space-5); }
 }
 
 /* Channels */

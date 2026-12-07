@@ -50,15 +50,18 @@ export default function Home() {
               <path d="M11 23h2v-2h-2v2zm-5.657-2.343 1.414-1.414-1.414-1.414-1.414 1.414 1.414 1.414zm12.728 0 1.414-1.414-1.414-1.414-1.414 1.414 1.414 1.414zM12 5c-3.866 0-7 3.134-7 7h2c0-2.757 2.243-5 5-5s5 2.243 5 5h2c0-3.866-3.134-7-7-7zM1 12h2v-1H1v1zm20 0h2v-1h-2v1zM7 19H5v2h14v-2h-2v-2H7v2z"/>
             </svg>
             <p className="hero__emergency-label">{hero.emergencyCard.label}</p>
-            <p className="hero__emergency-number" aria-label={`Número ${hero.emergencyCard.number}`}>{hero.emergencyCard.number}</p>
-            {hero.emergencyCard.numberSecondary && (
-              <p className="hero__emergency-secondary">
-                <a href={hero.emergencyCard.numberSecondary.href} aria-label={`${hero.emergencyCard.numberSecondary.label}: ${hero.emergencyCard.numberSecondary.value}`}>
-                  {hero.emergencyCard.numberSecondary.value}
-                </a>
-                {' '}<span className="hero__emergency-secondary-label">({hero.emergencyCard.numberSecondary.label})</span>
-              </p>
-            )}
+            <div className="hero__emergency-numbers">
+              <div className="hero__emergency-num-item">
+                <span className="hero__emergency-num-tag">{hero.emergencyCard.numberLabel}</span>
+                <a href={hero.emergencyCard.button.href} className="hero__emergency-num" aria-label={`Guardia: ${hero.emergencyCard.number}`}>{hero.emergencyCard.number}</a>
+              </div>
+              {hero.emergencyCard.numberSecondary && (
+                <div className="hero__emergency-num-item">
+                  <span className="hero__emergency-num-tag">{hero.emergencyCard.numberSecondary.label}</span>
+                  <a href={hero.emergencyCard.numberSecondary.href} className="hero__emergency-num" aria-label={`${hero.emergencyCard.numberSecondary.label}: ${hero.emergencyCard.numberSecondary.value}`}>{hero.emergencyCard.numberSecondary.value}</a>
+                </div>
+              )}
+            </div>
             <p className="hero__emergency-desc">{hero.emergencyCard.description}</p>
             <a
               href={hero.emergencyCard.button.href}

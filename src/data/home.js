@@ -20,6 +20,7 @@ export const homeData = {
     emergencyCard: {
       label:       'Número de emergencias',
       number:      '314 462 4952',
+      numberLabel: 'Guardia',
       numberSecondary: { value: '312 464 3336', label: 'Comandante', href: 'tel:+573124643336' },
       description: 'Disponible las 24 horas, los 7 días de la semana',
       button: {

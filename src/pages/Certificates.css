@@ -277,11 +277,24 @@
     align-items: flex-end;
   }
   .cert-modal {
-    max-height: 92vh;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    height: 80vh;
+    max-height: 80vh;
+    border-radius: 16px 16px 0 0;
     width: 100%;
   }
-  .cert-modal__header { padding: var(--space-4) var(--space-5); }
+  .cert-modal__header {
+    padding: var(--space-4) var(--space-5);
+    position: relative;
+  }
+  .cert-modal__close {
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-carbon);
+  }
+  .cert-modal__close svg { width: 22px; height: 22px; }
   .cert-modal__body { padding: var(--space-4) var(--space-5); }
 }
 

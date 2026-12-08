@@ -91,6 +91,26 @@ export const certificatesData = {
     ],
   },
 
+  pricing: {
+    heading:    'Tarifas de inspección',
+    acta:       'Según Acta No. 021 del 12 de abril de 2024, donde se adopta la estandarización de precios, nivel e impacto de las Inspecciones de Seguridad Humana del municipio de Chiquinquirá.',
+    impactos: [
+      { col: 1, range: '1 – 20 m²' },
+      { col: 2, range: '21 – 100 m²' },
+      { col: 3, range: '101 – 1.000 m²' },
+      { col: 4, range: '1.001 – 2.000 m²' },
+      { col: 5, range: '2.001 – 5.000 m²' },
+      { col: 6, range: 'Más de 5.000 m²' },
+    ],
+    niveles: [
+      { nivel: 1, tarifas: ['$150.000', '$200.000', '$250.000', '$300.000', '$400.000', '$600.000'] },
+      { nivel: 2, tarifas: ['$250.000', '$300.000', '$400.000', '$800.000', '$950.000', '$1.100.000'] },
+      { nivel: 3, tarifas: ['$350.000', '$600.000', '$800.000', '$950.000', '$1.200.000', '$1.400.000'] },
+      { nivel: 4, tarifas: ['$900.000', '$1.500.000', '$2.000.000', '$2.500.000', '$2.750.000', '$2.900.000'] },
+      { nivel: 5, tarifas: ['$1.000.000', '$1.200.000', '$1.300.000', '$1.500.000', '$1.650.000', '$1.800.000'] },
+    ],
+  },
+
   channels: [
     { type: 'phone',   label: 'Teléfono',   value: '314 462 4952 · 312 464 3336', href: 'tel:+573144624952' },
     { type: 'email',   label: 'Correo',     value: 'bomberoschiquinquira@hotmail.com', href: 'mailto:bomberoschiquinquira@hotmail.com?subject=Solicitud de certificado' },

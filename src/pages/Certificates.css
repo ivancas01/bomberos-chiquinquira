@@ -309,3 +309,97 @@
 .cert-channel-item__label { font-weight: var(--font-weight-semibold); color: var(--color-text-secondary); min-width: 60px; }
 .cert-channel-item a { color: var(--color-primary); font-weight: var(--font-weight-medium); word-break: break-all; }
 .cert-channel-item a:hover { color: var(--color-primary-dark); }
+
+/* Pricing table */
+.cert-pricing__acta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  margin-bottom: var(--space-5);
+}
+.cert-pricing-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+.cert-pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+  font-size: var(--font-size-sm);
+}
+.cert-pricing-table__corner {
+  background-color: var(--color-carbon);
+  color: #fff;
+  position: relative;
+  padding: var(--space-3);
+  min-width: 80px;
+  vertical-align: middle;
+}
+.cert-pricing-table__corner-impacto {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: right;
+  opacity: 0.85;
+}
+.cert-pricing-table__corner-nivel {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+.cert-pricing-table__col-head {
+  background-color: #3a3a3a;
+  color: #fff;
+  text-align: center;
+  padding: var(--space-2) var(--space-3);
+  font-weight: 600;
+}
+.cert-pricing-table__col-num {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.cert-pricing-table__col-range {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.8;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.cert-pricing-table__nivel-cell {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+  padding: var(--space-3) var(--space-4);
+  color: #5a3a00;
+}
+.cert-pricing-table__val {
+  text-align: center;
+  padding: var(--space-3) var(--space-2);
+  font-weight: 600;
+  color: #3a2000;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.cert-pricing-table__row--nivel1 td { background-color: #fef9e7; }
+.cert-pricing-table__row--nivel2 td { background-color: #fdf3c0; }
+.cert-pricing-table__row--nivel3 td { background-color: #fbe98a; }
+.cert-pricing-table__row--nivel4 td { background-color: #e6a817; }
+.cert-pricing-table__row--nivel5 td { background-color: #f0b429; }
+.cert-pricing-table__row--nivel4 .cert-pricing-table__val,
+.cert-pricing-table__row--nivel5 .cert-pricing-table__val { color: #1a0f00; }
+.cert-pricing__label {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  text-align: center;
+}

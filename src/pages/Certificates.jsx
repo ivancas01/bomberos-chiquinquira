@@ -89,7 +89,7 @@ export default function Certificates() {
   usePageSetup(certificatesData.meta.title);
 
   const [modalOpen, setModalOpen] = useState(false);
-  const { breadcrumb, pageTitle, pageSubtitle, intro, types, requirements, pricing, howToRequest, channels } = certificatesData;
+  const { breadcrumb, pageTitle, pageSubtitle, intro, types, requirements, howToRequest, channels } = certificatesData;
 
   useEffect(() => {
     if (modalOpen) {
@@ -168,43 +168,6 @@ export default function Certificates() {
             ))}
           </ol>
         </section>
-
-        {/* Tarifas */}
-        {pricing && (
-          <section className="cert-section" aria-labelledby="cert-pricing-title">
-            <h2 className="cert-section__title" id="cert-pricing-title">{pricing.heading}</h2>
-            <p className="cert-section__text cert-pricing__acta">{pricing.acta}</p>
-            <div className="cert-pricing-wrap">
-              <table className="cert-pricing-table" aria-label="Tabla de tarifas por nivel e impacto">
-                <thead>
-                  <tr>
-                    <th className="cert-pricing-table__corner">
-                      <span className="cert-pricing-table__corner-impacto">Impacto →</span>
-                      <span className="cert-pricing-table__corner-nivel">↓ Nivel</span>
-                    </th>
-                    {pricing.impactos.map(imp => (
-                      <th key={imp.col} className="cert-pricing-table__col-head">
-                        <span className="cert-pricing-table__col-num">{imp.col}</span>
-                        <span className="cert-pricing-table__col-range">{imp.range}</span>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {pricing.niveles.map(row => (
-                    <tr key={row.nivel} className={`cert-pricing-table__row cert-pricing-table__row--nivel${row.nivel}`}>
-                      <td className="cert-pricing-table__nivel-cell">{row.nivel}</td>
-                      {row.tarifas.map((val, i) => (
-                        <td key={i} className="cert-pricing-table__val">{val}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="cert-pricing__label">Tabla de nivel e impacto para la jurisdicción de Chiquinquirá, Boyacá</p>
-          </section>
-        )}
 
         {/* Cómo solicitar */}
         <section className="cert-section" aria-labelledby="cert-how-title">

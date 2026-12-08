@@ -1,24 +1,59 @@
 import { transparencyData } from '../data/transparency.js';
+import { certificatesData } from '../data/certificates.js';
 import { usePageSetup } from '../hooks/usePageSetup.js';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb.jsx';
 import PageHeader from '../components/PageHeader/PageHeader.jsx';
 
 import './Transparency.css';
 
-/**
- * Transparency — Página /transparencia.
- * Bloque informativo con enlaces placeholder, agrupados por categoría.
- */
 export default function Transparency() {
   usePageSetup(transparencyData.meta.title);
 
   const { breadcrumb, pageTitle, pageSubtitle } = transparencyData;
+  const { pricing } = certificatesData;
 
   return (
     <div className="page-transparency">
       <div className="container">
         <Breadcrumb items={breadcrumb} />
         <PageHeader title={pageTitle} subtitle={pageSubtitle} />
+
+        {/* Tabla de tarifas */}
+        {pricing && (
+          <section className="trans-pricing" aria-labelledby="trans-pricing-title">
+            <h2 className="trans-pricing__title" id="trans-pricing-title">{pricing.heading}</h2>
+            <p className="trans-pricing__acta">{pricing.acta}</p>
+            <div className="cert-pricing-wrap">
+              <table className="cert-pricing-table" aria-label="Tabla de tarifas por nivel e impacto">
+                <thead>
+                  <tr>
+                    <th className="cert-pricing-table__corner">
+                      <span className="cert-pricing-table__corner-impacto">Impacto →</span>
+                      <span className="cert-pricing-table__corner-nivel">↓ Nivel</span>
+                    </th>
+                    {pricing.impactos.map(imp => (
+                      <th key={imp.col} className="cert-pricing-table__col-head">
+                        <span className="cert-pricing-table__col-num">{imp.col}</span>
+                        <span className="cert-pricing-table__col-range">{imp.range}</span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {pricing.niveles.map(row => (
+                    <tr key={row.nivel} className={`cert-pricing-table__row cert-pricing-table__row--nivel${row.nivel}`}>
+                      <td className="cert-pricing-table__nivel-cell">{row.nivel}</td>
+                      {row.tarifas.map((val, i) => (
+                        <td key={i} className="cert-pricing-table__val">{val}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="cert-pricing__label">Tabla de nivel e impacto para la jurisdicción de Chiquinquirá, Boyacá</p>
+          </section>
+        )}
 
         {/* Banner próximamente */}
         <div className="trans-coming-soon" aria-label="Módulo en construcción">
